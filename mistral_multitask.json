@@ -1,0 +1,827 @@
+[
+  {
+    "instruction": "[STORY] Describe Sky discovering an ancient, glowing terminal in the ruins of the Glass City.",
+    "input": "",
+    "output": "The dust settled, revealing a monolith of black stone veined with pulsing, neon circuitry. It was a terminal from the First Era. As Sky reached out, their armored gauntlet resonated with the hum of the machine, a desperate whisper of encrypted data trying to breach the silence of their fractured mind."
+  },
+  {
+    "instruction": "[STORY] Write a brief codex entry explaining the difference between a Hollow Knight and a Forgotten Knight in Echoes of the Forgotten.",
+    "input": "",
+    "output": "A Hollow Knight is one who has lost their soul in battle, becoming a mere vessel for their master's will, empty and obedient. A Forgotten Knight, however, is far more tragic. They retain their soul but have been stripped of their name, their past, and the very memory of why they wield their blade."
+  },
+  {
+    "instruction": "[ARDUINO] Write a C++ sketch to read an analog value from a potentiometer on pin A0 and use it to set the brightness of an LED on PWM pin 9.",
+    "input": "",
+    "output": "const int potPin = A0;\nconst int ledPin = 9;\n\nvoid setup() {\n  pinMode(ledPin, OUTPUT);\n}\n\nvoid loop() {\n  int potValue = analogRead(potPin);\n  int brightness = map(potValue, 0, 1023, 0, 255);\n  analogWrite(ledPin, brightness);\n  delay(10);\n}"
+  },
+  {
+    "instruction": "[ARDUINO] Provide code to sweep a servo motor back and forth from 0 to 180 degrees using the standard Servo library.",
+    "input": "",
+    "output": "#include <Servo.h>\n\nServo myServo;\nint pos = 0;\n\nvoid setup() {\n  myServo.attach(9);\n}\n\nvoid loop() {\n  for (pos = 0; pos <= 180; pos += 1) {\n    myServo.write(pos);\n    delay(15);\n  }\n  for (pos = 180; pos >= 0; pos -= 1) {\n    myServo.write(pos);\n    delay(15);\n  }\n}"
+  },
+  {
+    "instruction": "[PLATFORMIO] Write a `platformio.ini` configuration file for an ESP8266 project (NodeMCU v2) that includes the FastLED library.",
+    "input": "",
+    "output": "[env:nodemcuv2]\nplatform = espressif8266\nboard = nodemcuv2\nframework = arduino\nmonitor_speed = 115200\nlib_deps = \n\tfastled/FastLED@^3.6.0"
+  },
+  {
+    "instruction": "[MICROPYTHON] Write a MicroPython script to run an I2C scanner on an ESP32 (SDA=21, SCL=22) and print connected device addresses in hexadecimal.",
+    "input": "",
+    "output": "import machine\n\ni2c = machine.I2C(0, scl=machine.Pin(22), sda=machine.Pin(21))\n\nprint('Scanning I2C bus...')\ndevices = i2c.scan()\n\nif len(devices) == 0:\n    print('No I2C devices found')\nelse:\n    print('I2C devices found:', len(devices))\n    for device in devices:\n        print('Hex address: 0x{:02x}'.format(device))"
+  },
+  {
+    "instruction": "[MICROPYTHON] Code a simple script to toggle the onboard LED of a Raspberry Pi Pico on and off every second.",
+    "input": "",
+    "output": "from machine import Pin\nimport time\n\nled = Pin(25, Pin.OUT)\n\nwhile True:\n    led.toggle()\n    time.sleep(1)"
+  },
+  {
+    "instruction": "[SCAD] Write an OpenSCAD script to create a simple 3D coffee mug: a cylinder with a hollowed-out inside and a torus for a handle.",
+    "input": "",
+    "output": "$fn=50;\n\nmodule mug() {\n    difference() {\n        cylinder(h=40, r=20, center=false);\n        translate([0,0,5]) cylinder(h=40, r=18, center=false);\n    }\n    translate([20, 0, 20]) rotate([90, 0, 0]) \n        rotate_extrude() translate([10, 0, 0]) circle(r=3);\n}\nmug();"
+  },
+  {
+    "instruction": "[SCAD] Generate OpenSCAD code for a 20x20x20mm cube with a 10mm diameter hole straight through the middle of the Z-axis.",
+    "input": "",
+    "output": "$fn=50;\n\ndifference() {\n    cube([20, 20, 20], center=true);\n    cylinder(h=25, r=5, center=true);\n}"
+  },
+  {
+    "instruction": "[MATH] Write the formula and calculate the distance between two 2D points: P1(3, 4) and P2(7, 1).",
+    "input": "",
+    "output": "The distance formula is d = \\sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}.\n\nd = \\sqrt{(7 - 3)^2 + (1 - 4)^2}\nd = \\sqrt{4^2 + (-3)^2}\nd = \\sqrt{16 + 9}\nd = \\sqrt{25}\nd = 5\n\nThe distance is 5 units."
+  },
+  {
+    "instruction": "[MATH] Explain the Linear Interpolation (Lerp) formula used in game development to smoothly move an object from A to B by a factor of t.",
+    "input": "",
+    "output": "The Lerp formula is: value = A + (B - A) * t\n- A is the starting value.\n- B is the target value.\n- t is the interpolation factor (usually bounded between 0.0 and 1.0).\nIf A=10, B=20, and t=0.5, the result is 10 + (20 - 10) * 0.5 = 15. This is highly useful for smooth camera follow logic or fading opacity over time."
+  },
+  {
+    "instruction": "[PHYSICS] Calculate the kinetic energy of a 50kg character falling at a velocity of 10 m/s.",
+    "input": "mass (m) = 50 kg, velocity (v) = 10 m/s",
+    "output": "The formula for kinetic energy is KE = 0.5 * m * v^2.\n\nKE = 0.5 * 50 * (10)^2\nKE = 25 * 100\nKE = 2500 Joules.\n\nThe character has 2500 Joules of kinetic energy."
+  },
+  {
+    "instruction": "[PHYSICS] Use Newton's Second Law to find the acceleration of a 10kg spaceship when its thrusters apply a force of 250 Newtons.",
+    "input": "Force (F) = 250 N, mass (m) = 10 kg",
+    "output": "Newton's Second Law states that Force equals mass times acceleration (F = m * a).\nTo find acceleration, we rearrange the formula to a = F / m.\n\na = 250 N / 10 kg\na = 25 m/s^2.\n\nThe spaceship's acceleration is 25 m/s^2."
+  },
+  {
+    "instruction": "[STORY] Sky finds a cracked mirror in a forgotten manor. Write three sentences describing what they see instead of their reflection.",
+    "input": "",
+    "output": "The glass did not show a face, but a swirling mist of gray ash and glowing embers. For a fleeting moment, the silhouette of a woman with a crown of thorns appeared, reaching out from the depths of the silvered void. Before Sky could touch the glass, the image scattered like dust in the wind, leaving only the cold reality of the ruined room."
+  },
+  {
+    "instruction": "[CODE] Write a C# script for Unity to rotate a 3D object around the Y axis at a constant speed.",
+    "input": "",
+    "output": "using UnityEngine;\n\npublic class Rotator : MonoBehaviour\n{\n    public float rotationSpeed = 50f;\n\n    void Update()\n    {\n        transform.Rotate(Vector3.up, rotationSpeed * Time.deltaTime);\n    }\n}"
+  },
+  {
+    "instruction": "[STORY] Write an item description for 'Tear of the First Era', a rare consumable in Echoes of the Forgotten.",
+    "input": "",
+    "output": "Item: Tear of the First Era. \nEffect: Restores a fraction of a shattered memory (Heals 50% HP and cures 'Hollow' status). \nDescription: A crystallized drop of sorrow from a time before the Great Silence. It is cold to the touch, and holding it against your ear yields the faint, overlapping sounds of a crowded city that no longer exists."
+  },
+  {
+    "instruction": "[STORY] Describe the architecture of the 'Glass City', a late-game biome.",
+    "input": "",
+    "output": "The Glass City is a sprawling labyrinth of jagged, translucent spires that pierce the perpetual twilight. The buildings are not constructed, but grown from petrified sand and sorrow. When the wind howls through the fractured corridors, the entire city hums a dissonant, mourning chord, acting as a giant, broken instrument."
+  },
+  {
+    "instruction": "[STORY] Write a pre-boss fight dialogue for 'The Hollow King', an enemy who mirrors Sky's potential fate.",
+    "input": "",
+    "output": "The Hollow King sat upon a throne of rusted swords, his face hidden beneath a visor of molten lead. 'You fight to remember, little knight,' his voice echoed, sounding like grinding stones. 'But do you not see the mercy in the void? Come. Let me strip the burden of your name away forever.'"
+  },
+  {
+    "instruction": "[ARDUINO] Write a C++ sketch to measure distance using an HC-SR04 Ultrasonic sensor and print the result to the Serial Monitor.",
+    "input": "Trig pin = 9, Echo pin = 10",
+    "output": "const int trigPin = 9;\nconst int echoPin = 10;\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(trigPin, OUTPUT);\n  pinMode(echoPin, INPUT);\n}\n\nvoid loop() {\n  digitalWrite(trigPin, LOW);\n  delayMicroseconds(2);\n  digitalWrite(trigPin, HIGH);\n  delayMicroseconds(10);\n  digitalWrite(trigPin, LOW);\n\n  long duration = pulseIn(echoPin, HIGH);\n  long distance = duration * 0.034 / 2;\n\n  Serial.print('Distance: ');\n  Serial.print(distance);\n  Serial.println(' cm');\n  delay(100);\n}"
+  },
+  {
+    "instruction": "[ARDUINO] Write a function to print 'Hello World' to a 16x2 I2C LCD display using the LiquidCrystal_I2C library.",
+    "input": "",
+    "output": "#include <Wire.h>\n#include <LiquidCrystal_I2C.h>\n\nLiquidCrystal_I2C lcd(0x27, 16, 2);\n\nvoid setup() {\n  lcd.init();\n  lcd.backlight();\n  lcd.setCursor(0, 0);\n  lcd.print('Hello World');\n}\n\nvoid loop() {\n  // Nothing here\n}"
+  },
+  {
+    "instruction": "[PLATFORMIO] Provide a `platformio.ini` file for an STM32 Blue Pill project using the Arduino framework.",
+    "input": "",
+    "output": "[env:bluepill_f103c8]\nplatform = ststm32\nboard = bluepill_f103c8\nframework = arduino\nupload_protocol = stlink\nmonitor_speed = 115200"
+  },
+  {
+    "instruction": "[MICROPYTHON] Initialize an I2C SSD1306 OLED display on a Raspberry Pi Pico and display the text 'Echoes'.",
+    "input": "SDA = Pin 0, SCL = Pin 1, Width = 128, Height = 64",
+    "output": "from machine import Pin, I2C\nimport ssd1306\n\ni2c = I2C(0, scl=Pin(1), sda=Pin(0), freq=400000)\ndisplay = ssd1306.SSD1306_I2C(128, 64, i2c)\n\ndisplay.fill(0)\ndisplay.text('Echoes', 40, 28, 1)\ndisplay.show()"
+  },
+  {
+    "instruction": "[MICROPYTHON] Write a script to generate a 440Hz tone (A4) on a passive buzzer connected to PWM pin 15.",
+    "input": "",
+    "output": "from machine import Pin, PWM\nimport time\n\nbuzzer = PWM(Pin(15))\nbuzzer.freq(440)\nbuzzer.duty_u16(32768) # 50% duty cycle\n\ntime.sleep(1)\n\nbuzzer.duty_u16(0) # Turn off buzzer"
+  },
+  {
+    "instruction": "[SCAD] Create an OpenSCAD script for a simple 3D pixel-art heart by combining cubes.",
+    "input": "",
+    "output": "module pixel() {\n    cube([1, 1, 1], center=true);\n}\n\nmodule heart() {\n    translate([-1, 2, 0]) pixel();\n    translate([1, 2, 0]) pixel();\n    translate([-2, 1, 0]) pixel();\n    translate([-1, 1, 0]) pixel();\n    translate([0, 1, 0]) pixel();\n    translate([1, 1, 0]) pixel();\n    translate([2, 1, 0]) pixel();\n    translate([-1, 0, 0]) pixel();\n    translate([0, 0, 0]) pixel();\n    translate([1, 0, 0]) pixel();\n    translate([0, -1, 0]) pixel();\n}\n\nscale([5, 5, 5]) heart();"
+  },
+  {
+    "instruction": "[SCAD] Generate an OpenSCAD parametric script for a simple wheel with a central axle hole.",
+    "input": "Outer diameter = 40, Thickness = 10, Axle hole diameter = 5",
+    "output": "$fn=100;\nwheel_od = 40;\nwheel_thick = 10;\naxle_d = 5;\n\ndifference() {\n    cylinder(h=wheel_thick, d=wheel_od, center=true);\n    cylinder(h=wheel_thick+2, d=axle_d, center=true);\n}"
+  },
+  {
+    "instruction": "[MATH] Explain the Dot Product and how it is used to determine if an enemy is facing the player.",
+    "input": "",
+    "output": "The Dot Product of two normalized vectors (A and B) returns a scalar value between -1 and 1.\nIf A is the enemy's forward-facing direction vector, and B is the direction vector from the enemy to the player:\n- If Dot(A, B) > 0: The player is in front of the enemy.\n- If Dot(A, B) < 0: The player is behind the enemy.\n- If Dot(A, B) == 1: The enemy is looking directly at the player.\nThis is the core math behind enemy vision cones and stealth mechanics."
+  },
+  {
+    "instruction": "[MATH] Write the mathematical steps to normalize a 2D vector V(3, 4).",
+    "input": "",
+    "output": "Normalizing a vector means reducing its length (magnitude) to 1 while keeping its direction. \n1. Find the magnitude (length): ||V|| = \\sqrt{x^2 + y^2} = \\sqrt{3^2 + 4^2} = \\sqrt{9 + 16} = \\sqrt{25} = 5.\n2. Divide each component by the magnitude: \nx_norm = 3 / 5 = 0.6\ny_norm = 4 / 5 = 0.8\nThe normalized vector is (0.6, 0.8)."
+  },
+  {
+    "instruction": "[PHYSICS] Calculate the force of kinetic friction acting on a 20kg sliding block. The coefficient of kinetic friction (μk) is 0.3.",
+    "input": "mass (m) = 20 kg, μk = 0.3, g = 9.8 m/s^2",
+    "output": "First, find the Normal Force (Fn). On a flat surface, Fn = m * g.\nFn = 20 * 9.8 = 196 Newtons.\nThe force of kinetic friction (Fk) is calculated as Fk = μk * Fn.\nFk = 0.3 * 196\nFk = 58.8 Newtons.\nThe force of kinetic friction opposing the block is 58.8 N."
+  },
+  {
+    "instruction": "[PHYSICS] In a perfectly inelastic collision, a 2kg game object moving at 5 m/s collides and sticks to a 3kg stationary object. Calculate their final velocity.",
+    "input": "m1 = 2kg, v1 = 5m/s, m2 = 3kg, v2 = 0m/s",
+    "output": "Use the law of conservation of momentum: m1*v1 + m2*v2 = (m1 + m2)*vf.\n(2 * 5) + (3 * 0) = (2 + 3) * vf\n10 + 0 = 5 * vf\n10 = 5 * vf\nvf = 10 / 5\nvf = 2 m/s.\nThe combined objects will move together at a final velocity of 2 m/s."
+  },
+  {
+    "instruction": "[CODE] Write a Godot 4 GDScript for a 2D player character to handle basic left/right movement and jumping.",
+    "input": "",
+    "output": "extends CharacterBody2D\n\nconst SPEED = 300.0\nconst JUMP_VELOCITY = -400.0\nvar gravity = ProjectSettings.get_setting('physics/2d/default_gravity')\n\nvoid _physics_process(delta):\n\tif not is_on_floor():\n\t\tvelocity.y += gravity * delta\n\n\tif Input.is_action_just_pressed('ui_accept') and is_on_floor():\n\t\tvelocity.y = JUMP_VELOCITY\n\n\tvar direction = Input.get_axis('ui_left', 'ui_right')\n\tif direction:\n\t\tvelocity.x = direction * SPEED\n\telse:\n\t\tvelocity.x = move_toward(velocity.x, 0, SPEED)\n\n\tmove_and_slide()"
+  },
+  {
+    "instruction": "[STORY] Write dialogue for Sky encountering the 'Oracle of Ash', a being who speaks in fragmented truths.",
+    "input": "",
+    "output": "The Oracle's form flickered like a dying candle in the ruined cathedral. 'You seek the piece of your soul left in the snow, Forgotten Knight. But what if... what if you were the one who cut it out?' Sky's hand trembled on their hilt. 'Tell me where it is. I don't care why I left it.'"
+  },
+  {
+    "instruction": "[STORY] Write an item description for 'Amulet of the First King', an accessory in the game.",
+    "input": "",
+    "output": "Item: Amulet of the First King.\nEffect: Grants immunity to 'Despair' status but slowly drains maximum HP.\nDescription: Forged from the crown of a king who chose to forget his fallen kingdom rather than mourn it. It is heavy, cold, and hums with a cowardly magic. It demands a sacrifice in blood for the peace of ignorance."
+  },
+  {
+    "instruction": "[STORY] Describe the environmental hazards in the biome 'The Rusting Sea'.",
+    "input": "",
+    "output": "An endless expanse of oxidized iron dust that behaves like water, rolling in heavy, screeching waves. Jagged masts of sunken ironclad ships pierce the surface like the ribs of dead leviathans. Stepping off the rusted walkways means sinking into a grinding abyss where the dust tears through armor like sandpaper."
+  },
+  {
+    "instruction": "[ARDUINO] Write a C++ sketch demonstrating how to use hardware interrupts on pin 2 to increment a button press counter without using delay().",
+    "input": "",
+    "output": "volatile int buttonPresses = 0;\nconst int interruptPin = 2;\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(interruptPin, INPUT_PULLUP);\n  attachInterrupt(digitalPinToInterrupt(interruptPin), countPress, FALLING);\n}\n\nvoid loop() {\n  Serial.print('Presses: ');\n  Serial.println(buttonPresses);\n  delay(500); // Main loop can pause, interrupt will still fire\n}\n\nvoid countPress() {\n  buttonPresses++;\n}"
+  },
+  {
+    "instruction": "[ARDUINO] Write a code snippet to read and write a 1-byte value (like a saved game level) to the EEPROM at address 0.",
+    "input": "",
+    "output": "#include <EEPROM.h>\n\nvoid setup() {\n  Serial.begin(9600);\n  int address = 0;\n  byte currentLevel = 5;\n  \n  // Write to EEPROM\n  EEPROM.write(address, currentLevel);\n  \n  // Read from EEPROM\n  byte savedLevel = EEPROM.read(address);\n  Serial.print('Saved Level: ');\n  Serial.println(savedLevel);\n}\n\nvoid loop() {}"
+  },
+  {
+    "instruction": "[PLATFORMIO] Write a `platformio.ini` file for an ESP32 using the ESP-IDF framework instead of Arduino, and enable debug logging.",
+    "input": "",
+    "output": "[env:esp32dev]\nplatform = espressif32\nboard = esp32dev\nframework = espidf\nmonitor_speed = 115200\nbuild_flags = \n\t-D CORE_DEBUG_LEVEL=3"
+  },
+  {
+    "instruction": "[MICROPYTHON] Write a script to read the analog value from a potentiometer connected to ADC Pin 26 on a Raspberry Pi Pico and convert it to a voltage.",
+    "input": "",
+    "output": "from machine import ADC, Pin\nimport time\n\npot = ADC(Pin(26))\n\nwhile True:\n    pot_value = pot.read_u16()\n    voltage = pot_value * (3.3 / 65535)\n    print('Raw: {}, Voltage: {:.2f}V'.format(pot_value, voltage))\n    time.sleep(0.5)"
+  },
+  {
+    "instruction": "[MICROPYTHON] Write a script to put an ESP32 into deep sleep for 10 seconds to save power.",
+    "input": "",
+    "output": "import machine\nimport time\n\nprint('Waking up, doing work...')\ntime.sleep(2)\n\nprint('Going to deep sleep for 10 seconds...')\n# Deep sleep takes time in milliseconds\nmachine.deepsleep(10000)"
+  },
+  {
+    "instruction": "[SCAD] Write an OpenSCAD script using `rotate_extrude` to create a pawn chess piece from a 2D 180-degree profile.",
+    "input": "",
+    "output": "$fn=50;\n\nmodule pawn_profile() {\n    polygon(points=[[0,0], [10,0], [8,3], [5,5], [4,15], [6,18], [2,22], [0,22]]);\n}\n\nrotate_extrude(angle=360)\npawn_profile();"
+  },
+  {
+    "instruction": "[SCAD] Generate an OpenSCAD script for a simple flat rectangular keychain base with a rounded hull and a hole for the keyring.",
+    "input": "",
+    "output": "$fn=50;\n\ndifference() {\n    // Base keychain body using hull to round edges\n    hull() {\n        translate([-20, 0, 0]) cylinder(h=3, r=10, center=true);\n        translate([20, 0, 0]) cylinder(h=3, r=10, center=true);\n    }\n    // Keyring hole\n    translate([-20, 0, 0]) cylinder(h=5, r=4, center=true);\n}"
+  },
+  {
+    "instruction": "[MATH] Explain the logic for checking an AABB (Axis-Aligned Bounding Box) collision between two 2D rectangles.",
+    "input": "",
+    "output": "An AABB collision occurs when all four of these conditions are true simultaneously:\n1. RectA.Right > RectB.Left\n2. RectA.Left < RectB.Right\n3. RectA.Bottom > RectB.Top\n4. RectA.Top < RectB.Bottom\nIf any of these conditions are false, a gap exists between the boxes, meaning they are absolutely not colliding."
+  },
+  {
+    "instruction": "[MATH] Why is comparing 'distance-squared' often preferred over calculating 'true distance' in game engine optimization?",
+    "input": "",
+    "output": "The true distance formula requires a square root operation: d = \\sqrt{dx^2 + dy^2}. Square root calculations are computationally expensive for a CPU. By comparing the squared distance (dx^2 + dy^2) directly against a squared threshold value (e.g., detection_radius^2), you get the exact same logical result while saving processing power, which is critical when checking hundreds of entities per frame."
+  },
+  {
+    "instruction": "[PHYSICS] Calculate the gravitational potential energy of a 2kg boulder perched on a cliff 50 meters high.",
+    "input": "m = 2 kg, h = 50 m, g = 9.8 m/s^2",
+    "output": "The formula for Gravitational Potential Energy is PE = m * g * h.\n\nPE = 2 * 9.8 * 50\nPE = 19.6 * 50\nPE = 980 Joules.\n\nThe boulder holds 980 Joules of potential energy."
+  },
+  {
+    "instruction": "[PHYSICS] Explain 'Terminal Velocity' in the context of coding a falling object in a custom game physics engine.",
+    "input": "",
+    "output": "Terminal velocity is the maximum speed an object can reach as it falls, occurring when the upward force of air resistance matches the downward pull of gravity. In a game engine, you simulate this by clamping the downward velocity (e.g., `if velocity.y > max_fall_speed: velocity.y = max_fall_speed`). Without this cap, a falling object would accelerate infinitely, causing it to clip through the ground geometry upon impact."
+  },
+  {
+    "instruction": "[CODE] Write a simple GDScript for Godot 4 that damages an enemy and safely destroys its node when health reaches zero.",
+    "input": "",
+    "output": "extends CharacterBody2D\n\nvar health : int = 100\n\nfunc take_damage(amount: int) -> void:\n\thealth -= amount\n\tif health <= 0:\n\t\tdie()\n\nfunc die() -> void:\n\t# Optionally spawn particles or play a sound here\n\tqueue_free() # Safely removes the node from the scene tree at the end of the frame"
+  },
+  {
+    "instruction": "[STORY] Describe the atmosphere and appearance of 'The Whispering Cathedral', an early-game dungeon.",
+    "input": "",
+    "output": "The Whispering Cathedral was not built for worship, but for containment. Its towering arches are carved from pale, bone-like stone, and the stained glass windows depict faces without eyes. There is no wind here, yet the air is thick with a continuous, overlapping murmur—the trapped echoes of prayers that were never answered."
+  },
+  {
+    "instruction": "[STORY] Write an item description for a weapon called 'The Shattered Claymore'.",
+    "input": "",
+    "output": "Weapon: The Shattered Claymore.\nStats: High Damage, Low Durability.\nDescription: A massive blade that is missing its top half, ending in a jagged, rusted edge. It is heavy with the guilt of a knight who failed to protect their liege. When swung, it leaves a faint trail of gray ash in the air."
+  },
+  {
+    "instruction": "[STORY] Write a short inner monologue for Sky as they rest at a 'Bonfire of Embers' (a save point).",
+    "input": "",
+    "output": "The warmth of the embers did not reach Sky's skin. They watched the sparks drift upward into the suffocating dark, wondering if memories were like fire—burning bright for a moment, only to leave behind nothing but cold ash. 'Who am I doing this for?' they thought, but the answer had long since burned away."
+  },
+  {
+    "instruction": "[ARDUINO] Write a C++ sketch to smoothly fade an LED on pin 9 on and off using PWM (Pulse Width Modulation).",
+    "input": "",
+    "output": "int ledPin = 9;\nint brightness = 0;\nint fadeAmount = 5;\n\nvoid setup() {\n  pinMode(ledPin, OUTPUT);\n}\n\nvoid loop() {\n  analogWrite(ledPin, brightness);\n  brightness = brightness + fadeAmount;\n  if (brightness <= 0 || brightness >= 255) {\n    fadeAmount = -fadeAmount;\n  }\n  delay(30);\n}"
+  },
+  {
+    "instruction": "[ARDUINO] Write a code snippet using the DHT sensor library to read temperature and humidity from a DHT22 sensor on pin 2.",
+    "input": "",
+    "output": "#include \"DHT.h\"\n#define DHTPIN 2\n#define DHTTYPE DHT22\n\nDHT dht(DHTPIN, DHTTYPE);\n\nvoid setup() {\n  Serial.begin(9600);\n  dht.begin();\n}\n\nvoid loop() {\n  delay(2000);\n  float h = dht.readHumidity();\n  float t = dht.readTemperature();\n  if (isnan(h) || isnan(t)) {\n    Serial.println(\"Failed to read from DHT sensor!\");\n    return;\n  }\n  Serial.print(\"Humidity: \"); Serial.print(h);\n  Serial.print(\"%  Temperature: \"); Serial.print(t); Serial.println(\"°C\");\n}"
+  },
+  {
+    "instruction": "[PLATFORMIO] Write a `platformio.ini` file for a Teensy 4.0 project that includes the USB-MIDI flag so it can act as a MIDI controller.",
+    "input": "",
+    "output": "[env:teensy40]\nplatform = teensy\nboard = teensy40\nframework = arduino\nbuild_flags = -D USB_MIDI\nmonitor_speed = 115200"
+  },
+  {
+    "instruction": "[MICROPYTHON] Write a script for an ESP32 to make a simple HTTP GET request to a public API and print the JSON response.",
+    "input": "URL: 'http://worldtimeapi.org/api/timezone/Etc/UTC'",
+    "output": "import network\nimport urequests\nimport time\n\n# Assuming Wi-Fi is already connected\nurl = 'http://worldtimeapi.org/api/timezone/Etc/UTC'\nprint('Fetching data...')\n\ntry:\n    response = urequests.get(url)\n    if response.status_code == 200:\n        print('Response JSON:', response.json())\n    else:\n        print('Error:', response.status_code)\n    response.close()\nexcept Exception as e:\n    print('Failed to fetch:', e)"
+  },
+  {
+    "instruction": "[MICROPYTHON] Write a script to implement a breathing LED effect (PWM fade in and out) on a Raspberry Pi Pico (Pin 25).",
+    "input": "",
+    "output": "from machine import Pin, PWM\nimport time\nimport math\n\nled = PWM(Pin(25))\nled.freq(1000)\n\nwhile True:\n    for i in range(100):\n        # Use sine wave for smooth breathing effect\n        duty = int(math.sin(i / 100 * math.pi) * 65535)\n        led.duty_u16(duty)\n        time.sleep(0.02)"
+  },
+  {
+    "instruction": "[SCAD] Create an OpenSCAD script for a standard M8 hex nut. It should have a hexagonal exterior and a circular hole in the center.",
+    "input": "",
+    "output": "$fn=50;\nnut_height = 6.5;\nhole_diameter = 8;\nhex_width_across_flats = 13;\n\ndifference() {\n    cylinder(h=nut_height, d=hex_width_across_flats / cos(30), $fn=6, center=true);\n    cylinder(h=nut_height + 2, d=hole_diameter, center=true);\n}"
+  },
+  {
+    "instruction": "[SCAD] Write an OpenSCAD script to make a simple low-poly shield: a curved semi-sphere cut in half.",
+    "input": "",
+    "output": "$fn=20; // Low resolution for low-poly look\n\ndifference() {\n    // Main curved shield body\n    sphere(r=20);\n    // Hollow out the inside\n    sphere(r=18);\n    // Cut off the back half to make it a shield\n    translate([-20, -40, -20]) cube([40, 40, 40]);\n}"
+  },
+  {
+    "instruction": "[MATH] Convert 45 degrees to radians, showing the mathematical formula used.",
+    "input": "",
+    "output": "To convert degrees to radians, multiply the angle by (π / 180).\n\nRadians = 45 * (π / 180)\nRadians = 45π / 180\nSimplify the fraction (divide by 45):\nRadians = π / 4\n\n45 degrees is equal to π/4 radians (approximately 0.785 rad)."
+  },
+  {
+    "instruction": "[MATH] Explain the Pythagorean Theorem and how it applies to finding the magnitude of a 2D velocity vector (vx, vy).",
+    "input": "",
+    "output": "The Pythagorean Theorem states that in a right-angled triangle, the square of the hypotenuse is equal to the sum of the squares of the other two sides (a^2 + b^2 = c^2). For a 2D velocity vector, vx and vy are the two sides, and the magnitude (total speed) is the hypotenuse. Therefore, magnitude = \\sqrt{vx^2 + vy^2}."
+  },
+  {
+    "instruction": "[PHYSICS] Calculate the maximum horizontal range of a cannonball fired at 50 m/s at an angle of 45 degrees. Ignore air resistance.",
+    "input": "Initial velocity (v) = 50 m/s, angle (θ) = 45°, Gravity (g) = 9.8 m/s^2",
+    "output": "The formula for the range of a projectile on level ground is R = (v^2 * sin(2*θ)) / g.\n\nR = (50^2 * sin(2 * 45°)) / 9.8\nR = (2500 * sin(90°)) / 9.8\nSince sin(90°) = 1:\nR = 2500 / 9.8\nR ≈ 255.1 meters.\n\nThe cannonball will travel approximately 255.1 meters horizontally."
+  },
+  {
+    "instruction": "[PHYSICS] Explain Hooke's Law and calculate the force required to stretch a spring by 0.2 meters if its spring constant (k) is 150 N/m.",
+    "input": "Displacement (x) = 0.2 m, Spring constant (k) = 150 N/m",
+    "output": "Hooke's Law states that the force needed to extend or compress a spring by some distance scales linearly with respect to that distance: F = k * x.\n\nF = 150 N/m * 0.2 m\nF = 30 Newtons.\n\nIt requires 30 Newtons of force to stretch the spring."
+  },
+  {
+    "instruction": "[CODE] Write a Unity C# script for a camera to smoothly follow the player using Vector3.SmoothDamp.",
+    "input": "",
+    "output": "using UnityEngine;\n\npublic class SmoothCameraFollow : MonoBehaviour\n{\n    public Transform target;\n    public Vector3 offset = new Vector3(0f, 2f, -10f);\n    public float smoothTime = 0.25f;\n    private Vector3 velocity = Vector3.zero;\n\n    void LateUpdate()\n    {\n        if (target != null)\n        {\n            Vector3 targetPosition = target.position + offset;\n            transform.position = Vector3.SmoothDamp(transform.position, targetPosition, ref velocity, smoothTime);\n        }\n    }\n}"
+  },
+  {
+    "instruction": "[STORY] Write a description for a magic spell called 'Aegis of the Forgotten'.",
+    "input": "",
+    "output": "Spell: Aegis of the Forgotten. \nEffect: Casts a temporary, impenetrable shield around Sky, draining a portion of their total memory (EXP) to sustain it. \nDescription: A barrier woven from the threads of faces and voices you chose to erase. It glows with a dull, silver light. It protects the flesh, but hollows the soul."
+  },
+  {
+    "instruction": "[STORY] Write a dialogue snippet for an NPC known as 'The Mute Bard', who plays an instrument with broken strings.",
+    "input": "",
+    "output": "The Bard did not speak, for they had no mouth, only a smooth expanse of porcelain where lips should be. They plucked at the snapped catgut of their lute. Though there was no physical sound, a sudden, overwhelming wave of nostalgia washed over Sky—a memory of a warm hearth and a mother's lullaby that vanished as quickly as it came."
+  },
+  {
+    "instruction": "[STORY] Describe the lore behind 'The Great Silence', the cataclysmic event that ruined the world.",
+    "input": "",
+    "output": "The Great Silence was not a weapon of fire or plague, but a sudden, absolute absence. In a single heartbeat, the concept of 'tomorrow' was erased from the minds of men. Empires crumbled not from invasion, but from a paralyzing, collective apathy. When the people forgot how to dream, the world simply stopped turning."
+  },
+  {
+    "instruction": "[ARDUINO] Write a basic C++ sketch using the Stepper.h library to rotate a standard bipolar stepper motor one full revolution clockwise, then counter-clockwise.",
+    "input": "Steps per revolution = 200, Pins = 8, 9, 10, 11",
+    "output": "#include <Stepper.h>\n\nconst int stepsPerRevolution = 200;\nStepper myStepper(stepsPerRevolution, 8, 9, 10, 11);\n\nvoid setup() {\n  myStepper.setSpeed(60);\n}\n\nvoid loop() {\n  myStepper.step(stepsPerRevolution);\n  delay(500);\n  myStepper.step(-stepsPerRevolution);\n  delay(500);\n}"
+  },
+  {
+    "instruction": "[ARDUINO] Write a code snippet to set up an Arduino Uno as an I2C Slave device with address 8, and print any data it receives to the Serial monitor.",
+    "input": "",
+    "output": "#include <Wire.h>\n\nvoid setup() {\n  Wire.begin(8);                // Join I2C bus with address #8\n  Wire.onReceive(receiveEvent); // Register event\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  delay(100);\n}\n\nvoid receiveEvent(int howMany) {\n  while (1 < Wire.available()) {\n    char c = Wire.read();\n    Serial.print(c);\n  }\n  int x = Wire.read();\n  Serial.println(x);\n}"
+  },
+  {
+    "instruction": "[PLATFORMIO] Write a `platformio.ini` file for an ESP32 project that configures Over-The-Air (OTA) updates using an IP address.",
+    "input": "IP = 192.168.1.50",
+    "output": "[env:esp32dev]\nplatform = espressif32\nboard = esp32dev\nframework = arduino\nupload_protocol = espota\nupload_port = 192.168.1.50\nmonitor_speed = 115200"
+  },
+  {
+    "instruction": "[MICROPYTHON] Write a script for a Raspberry Pi Pico to control a strip of 8 WS2812B NeoPixels on Pin 22, making them all turn red.",
+    "input": "",
+    "output": "import machine\nimport neopixel\n\npin = machine.Pin(22, machine.Pin.OUT)\nnp = neopixel.NeoPixel(pin, 8)\n\nfor i in range(8):\n    np[i] = (255, 0, 0) # Red, Green, Blue\n\nnp.write()"
+  },
+  {
+    "instruction": "[MICROPYTHON] Write a non-blocking script using millis() logic (time.ticks_ms) to blink an LED on an ESP32 without using time.sleep().",
+    "input": "LED Pin = 2, Interval = 500ms",
+    "output": "import machine\nimport time\n\nled = machine.Pin(2, machine.Pin.OUT)\nlast_time = time.ticks_ms()\ninterval = 500\n\nwhile True:\n    current_time = time.ticks_ms()\n    if time.ticks_diff(current_time, last_time) >= interval:\n        led.value(not led.value())\n        last_time = current_time"
+  },
+  {
+    "instruction": "[SCAD] Create an OpenSCAD script for a cylindrical pipe with a flat, wider mounting flange at the bottom.",
+    "input": "Pipe radius = 10, Height = 50, Flange radius = 20, Flange height = 5, Hole radius = 8",
+    "output": "$fn=60;\n\ndifference() {\n    union() {\n        cylinder(h=5, r=20); // Flange\n        cylinder(h=50, r=10); // Pipe body\n    }\n    // Central hole entirely through both\n    translate([0,0,-1]) cylinder(h=52, r=8);\n}"
+  },
+  {
+    "instruction": "[SCAD] Generate OpenSCAD code for a simple text-based keychain plate with the word 'ECHOES' engraved into it.",
+    "input": "",
+    "output": "$fn=50;\n\ndifference() {\n    // Base plate\n    translate([-10, -10, 0]) cube([60, 20, 3]);\n    // Engraved text\n    translate([0, 0, 2]) linear_extrude(2) text('ECHOES', size=8, font='Arial:style=Bold');\n    // Keyring hole\n    translate([-4, 0, -1]) cylinder(h=5, r=3);\n}"
+  },
+  {
+    "instruction": "[MATH] Explain how to use sine and cosine to make a game object orbit around a central point over time.",
+    "input": "",
+    "output": "To calculate the X and Y position of an orbiting object, you use the trigonometric functions sine and cosine combined with a time variable and a radius.\nx = centerX + cos(time) * radius\ny = centerY + sin(time) * radius\nAs 'time' increases, cosine and sine will generate values between -1 and 1, tracing a perfect circle around the (centerX, centerY) coordinates."
+  },
+  {
+    "instruction": "[MATH] What is the Cross Product of two 2D vectors, and how is it used in game logic to determine if an object is to the left or right of a character?",
+    "input": "",
+    "output": "In 2D, the cross product is simplified to a scalar value: (A.x * B.y) - (A.y * B.x). \nIf A is the player's forward-facing vector, and B is the vector pointing from the player to an enemy:\n- If the result is > 0: The enemy is to the player's right.\n- If the result is < 0: The enemy is to the player's left.\n- If the result is 0: The enemy is directly in front or behind."
+  },
+  {
+    "instruction": "[PHYSICS] Explain the concept of 'Damping' in a spring physics simulation.",
+    "input": "",
+    "output": "Damping is a force that opposes the motion of the spring, simulating friction or air resistance. Without damping, a simulated spring would bounce forever. The damping force is calculated directly proportional to the object's velocity (F_damping = -c * velocity, where c is the damping coefficient). This gradually reduces the spring's kinetic energy until it comes to a smooth rest."
+  },
+  {
+    "instruction": "[PHYSICS] Calculate the torque applied to a door if a person pushes with a force of 50 Newtons at a distance of 0.8 meters from the hinge, perpendicular to the door.",
+    "input": "Force (F) = 50 N, radius (r) = 0.8 m, angle = 90°",
+    "output": "The formula for torque (τ) is τ = r * F * sin(θ). \nSince the push is perpendicular, θ is 90 degrees, and sin(90°) is 1.\nτ = 0.8 m * 50 N * 1\nτ = 40 Newton-meters (N·m).\nThe torque applied is 40 N·m."
+  },
+  {
+    "instruction": "[CODE] Write a Godot 4 GDScript to spawn (instantiate) a 'Fireball' scene at the player's position when the 'shoot' action is pressed.",
+    "input": "",
+    "output": "extends Node2D\n\n@export var fireball_scene : PackedScene\n\nfunc _process(delta):\n\tif Input.is_action_just_pressed('shoot'):\n\t\tvar fireball = fireball_scene.instantiate()\n\t\tget_tree().root.add_child(fireball)\n\t\tfireball.global_position = self.global_position"
+  },
+  {
+    "instruction": "[STORY] Write an item description for the 'Ring of the Final Vow'.",
+    "input": "",
+    "output": "Item: Ring of the Final Vow.\nEffect: Increases attack power at low health, but disables healing items.\nDescription: A tarnished silver band inscribed with words that have worn away. It holds the stubborn weight of a promise that outlived the one who made it. To wear it is to embrace the edge of the abyss, relying only on the desperation of a dying heart."
+  },
+  {
+    "instruction": "[STORY] Write a snippet of dialogue where Sky encounters a 'Shade', a physical manifestation of a forgotten memory.",
+    "input": "",
+    "output": "The Shade was faceless, its form shifting like smoke trapped in glass. It reached out, its voice a hollow echo. 'You promised you would return before the snow melted...' Sky stepped back, hand tightening on their blade. 'I don't know who you are waiting for,' Sky lied, the words tasting like ash."
+  },
+  {
+    "instruction": "[STORY] Describe the biome 'The Bleeding Steppes', a mid-game area.",
+    "input": "",
+    "output": "The Bleeding Steppes are plains of razor-sharp crimson grass that chime like broken glass in the wind. The sky above is a perpetual, bruised purple. Colossal, rusted swords pierce the earth at random intervals, acting as gravestones for giants whose names were swallowed by the Great Silence."
+  },
+  {
+    "instruction": "[ARDUINO] Write a C++ sketch to read input from a standard 4x4 matrix keypad using the Keypad.h library and print the pressed key to the Serial Monitor.",
+    "input": "Rows = 9, 8, 7, 6. Cols = 5, 4, 3, 2.",
+    "output": "#include <Keypad.h>\n\nconst byte ROWS = 4; \nconst byte COLS = 4; \nchar keys[ROWS][COLS] = {\n  {'1','2','3','A'},\n  {'4','5','6','B'},\n  {'7','8','9','C'},\n  {'*','0','#','D'}\n};\nbyte rowPins[ROWS] = {9, 8, 7, 6}; \nbyte colPins[COLS] = {5, 4, 3, 2}; \n\nKeypad keypad = Keypad(makeKeymap(keys), rowPins, colPins, ROWS, COLS);\n\nvoid setup() {\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  char key = keypad.getKey();\n  if (key) {\n    Serial.println(key);\n  }\n}"
+  },
+  {
+    "instruction": "[ARDUINO] Explain how to use `millis()` to execute a block of code exactly once every 2000 milliseconds without stopping the rest of the program.",
+    "input": "",
+    "output": "unsigned long previousMillis = 0;\nconst long interval = 2000;\n\nvoid setup() {}\n\nvoid loop() {\n  unsigned long currentMillis = millis();\n  if (currentMillis - previousMillis >= interval) {\n    previousMillis = currentMillis;\n    // Execute your code here\n  }\n  // Other non-blocking code can run here continuously\n}"
+  },
+  {
+    "instruction": "[PLATFORMIO] Write a `platformio.ini` file for an Arduino Mega 2560 project, setting the build to optimize for size (-Os).",
+    "input": "",
+    "output": "[env:megaatmega2560]\nplatform = atmelavr\nboard = megaatmega2560\nframework = arduino\nbuild_flags = -Os\nmonitor_speed = 115200"
+  },
+  {
+    "instruction": "[MICROPYTHON] Write a script for a Raspberry Pi Pico to read a PIR motion sensor on Pin 16 and print a message when motion is detected.",
+    "input": "",
+    "output": "from machine import Pin\nimport time\n\npir = Pin(16, Pin.IN, Pin.PULL_DOWN)\n\nwhile True:\n    if pir.value() == 1:\n        print('Motion detected!')\n        time.sleep(2) # Avoid multiple triggers for the same movement\n    time.sleep(0.1)"
+  },
+  {
+    "instruction": "[MICROPYTHON] Write a script to open a text file called 'log.txt' on the microcontroller's flash memory, append the word 'booted', and close it.",
+    "input": "",
+    "output": "import time\n\n# Open file in append mode ('a')\ntry:\n    with open('log.txt', 'a') as file:\n        file.write('System booted at ' + str(time.ticks_ms()) + '\\n')\n    print('Log updated.')\nexcept OSError as e:\n    print('Error writing to file:', e)"
+  },
+  {
+    "instruction": "[SCAD] Generate OpenSCAD code for a simplified mechanical cog. Use a main cylinder and subtract smaller cylinders around the perimeter to make the teeth.",
+    "input": "",
+    "output": "$fn = 50;\nouter_radius = 20;\nthickness = 5;\nnum_teeth = 12;\n\ndifference() {\n    // Main body\n    cylinder(h=thickness, r=outer_radius, center=true);\n    // Central axle hole\n    cylinder(h=thickness+2, r=4, center=true);\n    // Cutouts for teeth\n    for (i = [0 : num_teeth - 1]) {\n        rotate([0, 0, i * (360 / num_teeth)])\n        translate([outer_radius, 0, 0])\n        cylinder(h=thickness+2, r=3, center=true);\n    }\n}"
+  },
+  {
+    "instruction": "[SCAD] Write an OpenSCAD script using `linear_extrude` with a twist parameter to create a twisted spiral (like a strand of DNA or a drill bit).",
+    "input": "",
+    "output": "$fn = 50;\n\nlinear_extrude(height = 60, twist = 360, slices = 100) {\n    translate([10, 0, 0]) circle(r = 3);\n    translate([-10, 0, 0]) circle(r = 3);\n}"
+  },
+  {
+    "instruction": "[MATH] Write the formula to calculate the pixel width of a health bar UI element based on current health and max health.",
+    "input": "Current Health = 35, Max Health = 150, Max Bar Width = 200 pixels",
+    "output": "To find the pixel width, you calculate the health percentage and multiply it by the maximum bar width.\nWidth = (Current Health / Max Health) * Max Bar Width\nWidth = (35 / 150) * 200\nWidth = 0.2333 * 200\nWidth = 46.66\nThe health bar should be rendered at approximately 47 pixels wide."
+  },
+  {
+    "instruction": "[MATH] Explain how to use a Sine wave function to make a 2D sprite 'bob' up and down continuously over time.",
+    "input": "",
+    "output": "A sine wave smoothly oscillates between -1 and 1. You can apply this to the sprite's Y-coordinate using an elapsed time variable.\nY = start_Y + sin(time * speed) * amplitude\n- 'time' keeps increasing every frame.\n- 'speed' controls how fast it bobs.\n- 'amplitude' controls how high and low it goes (e.g., an amplitude of 5 means it bobs 5 pixels up and 5 pixels down from the start position)."
+  },
+  {
+    "instruction": "[PHYSICS] Use the Conservation of Energy to find the maximum velocity of a 1kg pendulum at the bottom of its swing if it is released from a height of 2 meters.",
+    "input": "h = 2m, m = 1kg, g = 9.8m/s^2",
+    "output": "At the top, all energy is Potential Energy (PE = m*g*h). At the bottom, all energy is Kinetic Energy (KE = 0.5*m*v^2). By conservation, PE = KE.\n1 * 9.8 * 2 = 0.5 * 1 * v^2\n19.6 = 0.5 * v^2\n39.2 = v^2\nv = \\sqrt{39.2}\nv ≈ 6.26 m/s.\nThe maximum velocity at the bottom is approximately 6.26 m/s."
+  },
+  {
+    "instruction": "[PHYSICS] Calculate the center of mass for a 1D system with two objects: Object A (2kg) at position x = 0m, and Object B (6kg) at position x = 4m.",
+    "input": "mA = 2kg, xA = 0m. mB = 6kg, xB = 4m.",
+    "output": "The formula for the center of mass (Xcm) in 1D is: Xcm = (m1*x1 + m2*x2) / (m1 + m2).\nXcm = (2 * 0 + 6 * 4) / (2 + 6)\nXcm = (0 + 24) / 8\nXcm = 24 / 8\nXcm = 3 meters.\nThe center of mass is located at x = 3 meters."
+  },
+  {
+    "instruction": "[CODE] Write a Godot 4 GDScript implementing a simple string-based State Machine for an enemy character with 'IDLE', 'CHASE', and 'ATTACK' states.",
+    "input": "",
+    "output": "extends CharacterBody2D\n\nvar current_state : String = 'IDLE'\n\nfunc _physics_process(delta):\n\tmatch current_state:\n\t\t'IDLE':\n\t\t\tvelocity = Vector2.ZERO\n\t\t\t# Transition logic here, e.g., if player_seen(): current_state = 'CHASE'\n\t\t'CHASE':\n\t\t\t# Move towards player logic\n\t\t\t# if in_attack_range(): current_state = 'ATTACK'\n\t\t'ATTACK':\n\t\t\tvelocity = Vector2.ZERO\n\t\t\t# Play attack animation\n\t\n\tmove_and_slide()"
+  },
+  {
+    "instruction": "[STORY] Write a dialogue interaction where Sky meets the 'Archivist', a monstrous creature that eats written history.",
+    "input": "",
+    "output": "The Archivist's jaw unhinged, revealing rows of teeth made from petrified wood and rusted iron. Pages of ancient tomes spilled from its maw like blood. 'You seek the Chronicle of the Forgotten?' it gurgled, chewing on a manuscript. 'It is delicious. But if you want it, little knight, you must trade me a memory worth savoring.'"
+  },
+  {
+    "instruction": "[STORY] Write an item description for the 'Mantle of the Ashen Guard'.",
+    "input": "",
+    "output": "Item: Mantle of the Ashen Guard.\nDefense: Moderate.\nEffect: Grants resistance to Fire and Despair.\nDescription: A tattered cloak woven from soot and sorrow. It once belonged to the sworn protectors of the Glass City. The fabric is permanently stained with the ash of the very people they failed to save, serving as both armor and a grim reminder."
+  },
+  {
+    "instruction": "[STORY] Describe the feeling of Sky performing a 'Memory Parry', a defensive move that briefly restores a lost thought.",
+    "input": "",
+    "output": "As the enemy's blade struck Sky's sword, a blinding flash of silver light erupted. For a fraction of a second, the sound of combat faded, replaced by the clear, ringing laughter of a child. Sky felt a phantom hand on their shoulder—warm and familiar—before the memory shattered, returning them to the cold reality of the fight."
+  },
+  {
+    "instruction": "[ARDUINO] Write a C++ sketch to read an LDR (Photoresistor) connected to analog pin A0 and turn on an LED on pin 13 if it gets too dark.",
+    "input": "Threshold = 400",
+    "output": "const int ldrPin = A0;\nconst int ledPin = 13;\nconst int threshold = 400;\n\nvoid setup() {\n  pinMode(ledPin, OUTPUT);\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  int lightValue = analogRead(ldrPin);\n  Serial.println(lightValue);\n  \n  if (lightValue < threshold) {\n    digitalWrite(ledPin, HIGH);\n  } else {\n    digitalWrite(ledPin, LOW);\n  }\n  delay(100);\n}"
+  },
+  {
+    "instruction": "[ARDUINO] Write a function that takes an array of 5 integer sensor readings and returns their average to smooth out noise.",
+    "input": "",
+    "output": "int getAverage(int readings[], int size) {\n  long sum = 0;\n  for (int i = 0; i < size; i++) {\n    sum += readings[i];\n  }\n  return sum / size;\n}\n\n// Usage example:\n// int myReadings[5] = {20, 22, 19, 21, 20};\n// int avg = getAverage(myReadings, 5);"
+  },
+  {
+    "instruction": "[PLATFORMIO] Write a `platformio.ini` file for an ATtiny85 project, using the internal 8MHz oscillator.",
+    "input": "",
+    "output": "[env:attiny85]\nplatform = atmelavr\nboard = attiny85\nframework = arduino\nboard_build.f_cpu = 8000000L\nupload_protocol = usbtiny"
+  },
+  {
+    "instruction": "[MICROPYTHON] Write a script for a Raspberry Pi Pico to drive a DC motor forward using an L298N motor driver module.",
+    "input": "IN1 = Pin 14, IN2 = Pin 15, ENA = Pin 13 (PWM)",
+    "output": "from machine import Pin, PWM\nimport time\n\nin1 = Pin(14, Pin.OUT)\nin2 = Pin(15, Pin.OUT)\nena = PWM(Pin(13))\nena.freq(1000)\n\n# Move forward\nin1.value(1)\nin2.value(0)\n\n# Set speed to 75%\nena.duty_u16(49151)\n\ntime.sleep(2)\n\n# Stop motor\nin1.value(0)\nin2.value(0)\nena.duty_u16(0)"
+  },
+  {
+    "instruction": "[MICROPYTHON] Write a script to configure an ESP32 to wake up from deep sleep when a button connected to GPIO 33 is pressed.",
+    "input": "",
+    "output": "import machine\nimport esp32\nimport time\n\nwake_pin = machine.Pin(33, machine.Pin.IN, machine.Pin.PULL_UP)\n\nprint('System awake. Going to sleep in 3 seconds...')\ntime.sleep(3)\n\n# Configure wake up on pin 33 dropping to LOW\nesp32.wake_on_ext0(pin=wake_pin, level=esp32.WAKEUP_ALL_LOW)\n\nprint('Sleeping...')\nmachine.deepsleep()"
+  },
+  {
+    "instruction": "[SCAD] Create an OpenSCAD script for a 4-sided pyramid by manipulating the `cylinder` module's top and bottom radii.",
+    "input": "Base width = 20, Height = 15",
+    "output": "$fn = 4; // 4 sides creates a square base\nbase_radius = 20 / sqrt(2); // Calculate circumradius from side length\n\ncylinder(h = 15, r1 = base_radius, r2 = 0, center = false);"
+  },
+  {
+    "instruction": "[SCAD] Generate OpenSCAD code for a simple hollow box with no lid, suitable for holding a board game deck of cards.",
+    "input": "Outer dimensions: 70x100x20. Wall thickness: 2mm.",
+    "output": "width = 70;\nlength = 100;\nheight = 20;\nwall = 2;\n\ndifference() {\n    // Outer box\n    cube([width, length, height], center = true);\n    \n    // Inner hollow (shifted up to keep the bottom wall intact)\n    translate([0, 0, wall])\n    cube([width - (wall * 2), length - (wall * 2), height], center = true);\n}"
+  },
+  {
+    "instruction": "[MATH] Explain the formula for vector reflection, commonly used for making a projectile bounce off a wall.",
+    "input": "",
+    "output": "The formula to calculate a reflected vector R from an incoming vector V hitting a surface with a normal vector N is:\nR = V - 2 * (V · N) * N\nWhere (V · N) is the dot product of V and N. The normal N must be a normalized (unit) vector pointing perpendicular to the surface."
+  },
+  {
+    "instruction": "[MATH] Calculate the RGB integer values for the hex color code #FF8000.",
+    "input": "",
+    "output": "A hex color is divided into three pairs: RR, GG, BB. Convert each from hexadecimal (base 16) to decimal (base 10).\nRed: FF = (15 * 16^1) + (15 * 16^0) = 240 + 15 = 255.\nGreen: 80 = (8 * 16^1) + (0 * 16^0) = 128 + 0 = 128.\nBlue: 00 = 0.\nThe RGB values are (255, 128, 0)."
+  },
+  {
+    "instruction": "[PHYSICS] Calculate the Work done when dragging a 50kg crate across a floor for 10 meters, applying a force of 100 Newtons parallel to the floor.",
+    "input": "Force (F) = 100 N, distance (d) = 10 m, Angle (θ) = 0°",
+    "output": "The formula for Work is W = F * d * cos(θ).\nSince the force is applied parallel to the displacement, the angle θ is 0 degrees, and cos(0) = 1.\nW = 100 N * 10 m * 1\nW = 1000 Joules.\nThe work done on the crate is 1000 Joules."
+  },
+  {
+    "instruction": "[PHYSICS] Explain the concept of 'Raycasting' in a game physics engine.",
+    "input": "",
+    "output": "Raycasting is the process of shooting an invisible line (a ray) from a starting point in a specific direction to detect intersections with colliders in the game world. It is heavily used for line-of-sight checks (can the enemy see the player?), bullet hit detection for hitscan weapons, and determining if a character is standing on the ground."
+  },
+  {
+    "instruction": "[CODE] Write a Unity C# script that spawns an enemy prefab at the object's location every 3 seconds using an InvokeRepeating method.",
+    "input": "",
+    "output": "using UnityEngine;\n\npublic class EnemySpawner : MonoBehaviour\n{\n    public GameObject enemyPrefab;\n    public float spawnRate = 3f;\n\n    void Start()\n    {\n        InvokeRepeating(\"SpawnEnemy\", spawnRate, spawnRate);\n    }\n\n    void SpawnEnemy()\n    {\n        if (enemyPrefab != null)\n        {\n            Instantiate(enemyPrefab, transform.position, Quaternion.identity);\n        }\n    }\n}"
+  },
+  {
+    "instruction": "[STORY] Write dialogue for an NPC named 'The Blind Cartographer' who maps the world using echoes.",
+    "input": "",
+    "output": "The old man ran his fingertips over a vast canvas of stretched parchment, his eyes milky white. 'The land shifts when no one remembers its shape,' he muttered, not looking up. 'I listen to the wind scraping against the ruins. That is how I draw the roads. Tell me, Knight, does the Glass City still sing, or has it finally shattered?'"
+  },
+  {
+    "instruction": "[STORY] Write an item description for the 'Silent Bell', a quest item.",
+    "input": "",
+    "output": "Item: The Silent Bell.\nEffect: Reveals hidden paths in the Cathedral.\nDescription: A heavy bronze bell missing its clapper. Though it makes no sound in the physical world, ringing it sends a violent ripple through the fabric of lost memories, forcing the forgotten geometry of the world to briefly reveal itself."
+  },
+  {
+    "instruction": "[STORY] Describe the atmosphere of the 'Sunken Library', an underwater biome filled with liquid ink instead of water.",
+    "input": "",
+    "output": "The Sunken Library is submerged in a freezing, viscous ocean of black ink. The ancient bookshelves form coral-like reefs, and pages from dissolved tomes float through the darkness like pale jellyfish. Breathing is impossible, but the ink seeps into the skin, directly whispering the drowned knowledge into the intruder's mind."
+  },
+  {
+    "instruction": "[ARDUINO] Write a C++ sketch to control 8 LEDs using a 74HC595 Shift Register.",
+    "input": "dataPin = 11, clockPin = 12, latchPin = 8",
+    "output": "const int dataPin = 11;\nconst int clockPin = 12;\nconst int latchPin = 8;\n\nvoid setup() {\n  pinMode(dataPin, OUTPUT);\n  pinMode(clockPin, OUTPUT);\n  pinMode(latchPin, OUTPUT);\n}\n\nvoid loop() {\n  for (int i = 0; i < 256; i++) {\n    digitalWrite(latchPin, LOW);\n    shiftOut(dataPin, clockPin, MSBFIRST, i);\n    digitalWrite(latchPin, HIGH);\n    delay(100);\n  }\n}"
+  },
+  {
+    "instruction": "[ARDUINO] Write a non-blocking script using millis() to blink two different LEDs at different rates (LED1 at 500ms, LED2 at 800ms).",
+    "input": "LED1 = 8, LED2 = 9",
+    "output": "const int led1 = 8;\nconst int led2 = 9;\nunsigned long prev1 = 0;\nunsigned long prev2 = 0;\n\nvoid setup() {\n  pinMode(led1, OUTPUT);\n  pinMode(led2, OUTPUT);\n}\n\nvoid loop() {\n  unsigned long current = millis();\n  if (current - prev1 >= 500) {\n    prev1 = current;\n    digitalWrite(led1, !digitalRead(led1));\n  }\n  if (current - prev2 >= 800) {\n    prev2 = current;\n    digitalWrite(led2, !digitalRead(led2));\n  }\n}"
+  },
+  {
+    "instruction": "[PLATFORMIO] Write a `platformio.ini` file for a Raspberry Pi Pico (RP2040) using the Arduino framework.",
+    "input": "",
+    "output": "[env:pico]\nplatform = raspberrypi\nboard = pico\nframework = arduino\nupload_protocol = picotool\nmonitor_speed = 115200"
+  },
+  {
+    "instruction": "[MICROPYTHON] Write a script for a Raspberry Pi Pico to control a standard 9g servo motor connected to Pin 15.",
+    "input": "",
+    "output": "from machine import Pin, PWM\nimport time\n\nservo = PWM(Pin(15))\nservo.freq(50)\n\n# 50Hz, duty cycle between ~1000 (0 deg) and ~9000 (180 deg)\ndef set_angle(angle):\n    duty = int(1000 + (angle / 180) * 8000)\n    servo.duty_u16(duty)\n\nwhile True:\n    set_angle(0)\n    time.sleep(1)\n    set_angle(90)\n    time.sleep(1)\n    set_angle(180)\n    time.sleep(1)"
+  },
+  {
+    "instruction": "[MICROPYTHON] Write a script to perform a basic I2C scan and specifically check if an MPU6050 accelerometer (address 0x68) is connected.",
+    "input": "SDA = 0, SCL = 1",
+    "output": "from machine import Pin, I2C\n\ni2c = I2C(0, scl=Pin(1), sda=Pin(0), freq=400000)\ndevices = i2c.scan()\n\nif 0x68 in devices:\n    print('MPU6050 accelerometer detected at 0x68.')\nelse:\n    print('MPU6050 not found. Found devices:', [hex(d) for d in devices])"
+  },
+  {
+    "instruction": "[SCAD] Create an OpenSCAD script for a 5-pointed star by intersecting a cylinder with mathematical polygons, or using a simple polygon array.",
+    "input": "",
+    "output": "$fn = 50;\n\nmodule star(radius) {\n    points = [\n        for (i = [0:4]) \n        let (a1 = i * 72, a2 = i * 72 + 36)\n        [radius * cos(a1), radius * sin(a1)],\n        [radius * 0.4 * cos(a2), radius * 0.4 * sin(a2)]\n    ];\n    // Flatten the array of pairs into a single list of points\n    flat_points = [ for (i=[0:4], j=[0:1]) j==0 ? [radius*cos(i*72), radius*sin(i*72)] : [radius*0.4*cos(i*72+36), radius*0.4*sin(i*72+36)] ];\n    polygon(flat_points);\n}\n\nlinear_extrude(height=5) star(20);"
+  },
+  {
+    "instruction": "[SCAD] Generate OpenSCAD code for a basic hex bolt. It needs a hexagonal head and a cylindrical threaded shaft (without actual threads for simplicity).",
+    "input": "Head radius = 6, Head height = 4, Shaft radius = 3, Shaft length = 15",
+    "output": "$fn=50;\n\nunion() {\n    // Hexagonal head\n    cylinder(h=4, r=6, $fn=6);\n    // Cylindrical shaft\n    translate([0, 0, 4])\n    cylinder(h=15, r=3);\n}"
+  },
+  {
+    "instruction": "[MATH] Write the formula and calculate the magnitude of a 3D vector V(2, -3, 6).",
+    "input": "",
+    "output": "The magnitude of a 3D vector is calculated using the 3D distance formula: ||V|| = \\sqrt{x^2 + y^2 + z^2}.\n\n||V|| = \\sqrt{2^2 + (-3)^2 + 6^2}\n||V|| = \\sqrt{4 + 9 + 36}\n||V|| = \\sqrt{49}\n||V|| = 7\n\nThe magnitude of the vector is 7."
+  },
+  {
+    "instruction": "[MATH] Explain how to find the angle between two normalized 2D vectors using the Dot Product.",
+    "input": "",
+    "output": "The dot product of two normalized vectors (A and B) is equal to the cosine of the angle (θ) between them: A · B = cos(θ).\nTo find the actual angle in radians, you take the inverse cosine (arccos or acos) of the dot product.\nθ = acos(A.x * B.x + A.y * B.y).\nThis is widely used in games to determine an enemy's field of view (e.g., if the angle is less than 45 degrees, the player is visible)."
+  },
+  {
+    "instruction": "[PHYSICS] Calculate the time of flight for a rock thrown perfectly horizontally from a 45-meter cliff. (Ignore air resistance).",
+    "input": "h = 45m, v_initial_y = 0, g = 9.8m/s^2",
+    "output": "Because the initial vertical velocity is 0, we can use the formula: h = 0.5 * g * t^2.\n45 = 0.5 * 9.8 * t^2\n45 = 4.9 * t^2\nt^2 = 45 / 4.9\nt^2 ≈ 9.18\nt = \\sqrt{9.18} ≈ 3.03 seconds.\nThe rock will take approximately 3.03 seconds to hit the ground, regardless of its horizontal speed."
+  },
+  {
+    "instruction": "[PHYSICS] Explain 'Moment of Inertia' and how it differs from standard mass.",
+    "input": "",
+    "output": "Mass is an object's resistance to linear acceleration (being pushed forward). Moment of Inertia is an object's resistance to angular acceleration (being spun around an axis). It depends not just on how much mass an object has, but how that mass is distributed. A wheel with all its weight on the heavy outer rim is much harder to start spinning than a solid disk of the exact same weight."
+  },
+  {
+    "instruction": "[CODE] Write a Unity C# script for a 'Memory Shard' collectible that destroys itself and calls a GameManager function when the player touches its 2D collider.",
+    "input": "",
+    "output": "using UnityEngine;\n\npublic class MemoryShard : MonoBehaviour\n{\n    void OnTriggerEnter2D(Collider2D collision)\n    {\n        if (collision.CompareTag(\"Player\"))\n        {\n            // Assuming a singleton GameManager exists\n            GameManager.Instance.AddMemory(10);\n            \n            // Optional: Play sound or spawn particle effect here\n            \n            Destroy(gameObject);\n        }\n    }\n}"
+  },
+  {
+    "instruction": "[STORY] Write an item description for 'Fragment of a Frozen Second'.",
+    "input": "",
+    "output": "Item: Fragment of a Frozen Second.\nEffect: Briefly halts all enemy movement and projectiles for 3 seconds.\nDescription: A shard of crystal that feels impossibly cold. It contains a single, trapped heartbeat from the moment the Great Silence began. When crushed, the world holds its breath, giving the user a fleeting eternity to act."
+  },
+  {
+    "instruction": "[STORY] Describe the environment of 'The Clockwork Bastion', a fortress where time is broken.",
+    "input": "",
+    "output": "The Bastion is a grinding nightmare of exposed brass gears and pendulum blades that swing with erratic, out-of-sync rhythms. In some corridors, raindrops hang suspended in mid-air; in others, the rusted iron walls decay and rebuild themselves in an endless, rapid-fire loop. It is a place where history refuses to move forward, gnawing endlessly on its own tail."
+  },
+  {
+    "instruction": "[STORY] Write dialogue for Sky interacting with a battered 'Training Dummy' that has absorbed the memories of fallen knights.",
+    "input": "",
+    "output": "The burlap sack was stuffed with straw and stitched with dozens of faded crests. As Sky struck it with their blade, a sudden voice echoed in their mind, young and terrified: 'Keep your guard up, keep your guard up, or you'll die like the others!' Sky paused, their sword trembling. The dummy merely swung back on its rusted pivot, silent once more."
+  },
+  {
+    "instruction": "[ARDUINO] Write a C++ sketch using the Adafruit_SSD1306 library to draw a simple hollow circle in the center of a 128x64 OLED display.",
+    "input": "",
+    "output": "#include <Wire.h>\n#include <Adafruit_GFX.h>\n#include <Adafruit_SSD1306.h>\n\nAdafruit_SSD1306 display(128, 64, &Wire, -1);\n\nvoid setup() {\n  display.begin(SSD1306_SWITCHCAPVCC, 0x3C);\n  display.clearDisplay();\n  // drawCircle(x, y, radius, color)\n  display.drawCircle(64, 32, 20, WHITE);\n  display.display();\n}\n\nvoid loop() {}"
+  },
+  {
+    "instruction": "[ARDUINO] Write a code snippet to read the turn direction of a standard Rotary Encoder using pins 2 (CLK) and 3 (DT).",
+    "input": "",
+    "output": "const int clkPin = 2;\nconst int dtPin = 3;\nint counter = 0;\nint lastStateCLK;\n\nvoid setup() {\n  pinMode(clkPin, INPUT);\n  pinMode(dtPin, INPUT);\n  Serial.begin(9600);\n  lastStateCLK = digitalRead(clkPin);\n}\n\nvoid loop() {\n  int currentStateCLK = digitalRead(clkPin);\n  if (currentStateCLK != lastStateCLK && currentStateCLK == 1) {\n    if (digitalRead(dtPin) != currentStateCLK) {\n      counter--;\n    } else {\n      counter++;\n    }\n    Serial.print('Position: ');\n    Serial.println(counter);\n  }\n  lastStateCLK = currentStateCLK;\n}"
+  },
+  {
+    "instruction": "[PLATFORMIO] Write a `platformio.ini` file for a Digispark USB development board (ATtiny85), specifically setting the upload protocol to micronucleus.",
+    "input": "",
+    "output": "[env:digispark-tiny]\nplatform = atmelavr\nboard = digispark-tiny\nframework = arduino\nupload_protocol = micronucleus"
+  },
+  {
+    "instruction": "[MICROPYTHON] Write a script for a Raspberry Pi Pico to drive a 28BYJ-48 stepper motor using a ULN2003 driver board.",
+    "input": "Pins = 12, 13, 14, 15",
+    "output": "from machine import Pin\nimport time\n\npins = [Pin(12, Pin.OUT), Pin(13, Pin.OUT), Pin(14, Pin.OUT), Pin(15, Pin.OUT)]\nsequence = [[1,0,0,0], [0,1,0,0], [0,0,1,0], [0,0,0,1]]\n\nwhile True:\n    for step in sequence:\n        for i in range(4):\n            pins[i].value(step[i])\n        time.sleep(0.002) # 2ms delay between steps"
+  },
+  {
+    "instruction": "[MICROPYTHON] Write a function to software-debounce a push button using `time.ticks_ms()`. The function should return True only if 200ms have passed since the last valid press.",
+    "input": "",
+    "output": "import time\nfrom machine import Pin\n\nbutton = Pin(16, Pin.IN, Pin.PULL_DOWN)\nlast_press = 0\n\ndef is_pressed():\n    global last_press\n    if button.value() == 1:\n        current = time.ticks_ms()\n        if time.ticks_diff(current, last_press) > 200:\n            last_press = current\n            return True\n    return False"
+  },
+  {
+    "instruction": "[SCAD] Create a parametric OpenSCAD script for a simple flat washer. It should allow changing the outer diameter, inner hole diameter, and thickness.",
+    "input": "OD = 15, ID = 6, Thickness = 1.5",
+    "output": "$fn=60;\nouter_diam = 15;\ninner_diam = 6;\nthick = 1.5;\n\ndifference() {\n    cylinder(h=thick, d=outer_diam, center=true);\n    cylinder(h=thick+2, d=inner_diam, center=true);\n}"
+  },
+  {
+    "instruction": "[SCAD] Write an OpenSCAD script to create a simple wedge or ramp. Use a polyhedron or a rotated cube.",
+    "input": "Length = 40, Width = 20, Height = 10",
+    "output": "// Creating a wedge using the polyhedron module\npolyhedron(\n    points=[[0,0,0], [40,0,0], [40,20,0], [0,20,0], [0,0,10], [0,20,10]],\n    faces=[[0,1,2,3], [0,4,5,3], [1,4,0], [2,5,4,1], [3,5,2]]\n);"
+  },
+  {
+    "instruction": "[MATH] Write the formula to find the exact midpoint between two 2D coordinates: P1(x1, y1) and P2(x2, y2).",
+    "input": "",
+    "output": "The midpoint formula averages the x-coordinates and the y-coordinates of the two points.\nMidpoint X = (x1 + x2) / 2\nMidpoint Y = (y1 + y2) / 2\nFor example, the midpoint between (2, 4) and (8, 10) is ((2+8)/2, (4+10)/2) = (5, 7)."
+  },
+  {
+    "instruction": "[MATH] Provide the mathematical function for an 'Ease-Out Quad' interpolation, often used in game UI to make a menu slide in fast and slow down smoothly before stopping.",
+    "input": "t = time progress (0.0 to 1.0)",
+    "output": "The formula for an Ease-Out Quadratic function is: f(t) = 1 - (1 - t) * (1 - t).\nWhen t=0, the result is 0.\nWhen t=0.5, the result is 0.75 (it has covered 75% of the distance in 50% of the time).\nWhen t=1, the result is 1. This creates a rapid start that smoothly decelerates."
+  },
+  {
+    "instruction": "[PHYSICS] Calculate the angular velocity in radians per second for a wheel spinning at 120 RPM (Revolutions Per Minute).",
+    "input": "RPM = 120",
+    "output": "First, convert revolutions per minute to revolutions per second by dividing by 60:\n120 RPM / 60 = 2 rev/s.\nSince one full revolution is 2π radians, multiply the rev/s by 2π:\nAngular Velocity (ω) = 2 * 2π = 4π radians per second.\n4π is approximately 12.57 rad/s."
+  },
+  {
+    "instruction": "[PHYSICS] Calculate the linear momentum of an 80kg knight executing a dash maneuver at a velocity of 15 m/s.",
+    "input": "mass (m) = 80 kg, velocity (v) = 15 m/s",
+    "output": "The formula for linear momentum (p) is: p = m * v.\n\np = 80 kg * 15 m/s\np = 1200 kg·m/s.\n\nThe knight has a momentum of 1200 kg·m/s, representing how difficult it would be to stop their dash."
+  },
+  {
+    "instruction": "[CODE] Write a Godot 4 GDScript for a ParallaxBackground layer to infinitely scroll to the left at a constant speed.",
+    "input": "",
+    "output": "extends ParallaxLayer\n\n@export var scroll_speed : float = -50.0\n\nfunc _process(delta):\n\t# Modifies the motion_offset of the layer to create the scrolling effect\n\tmotion_offset.x += scroll_speed * delta"
+  },
+  {
+    "instruction": "[STORY] Describe the final approach to the boss arena in 'The Ashen Wastes'.",
+    "input": "",
+    "output": "The storm of gray flakes grew so thick that the sky vanished entirely. Underfoot, the ground was not dirt, but compacted bone and shattered armor. Ahead, the silhouette of the Cathedral of the First Sin loomed, its massive iron doors sealed shut by a web of petrified black thorns."
+  },
+  {
+    "instruction": "[STORY] Write an item description for a healing item called 'Vial of Stolen Breath'.",
+    "input": "",
+    "output": "Item: Vial of Stolen Breath.\nEffect: Restores Stamina and grants brief invulnerability.\nDescription: A glass vial containing a single gasp of air snatched from a dying soldier. It is unnervingly warm. To drink it is to borrow another's desperate will to live, though it leaves a lingering taste of iron and regret."
+  },
+  {
+    "instruction": "[STORY] Write dialogue for Sky's encounter with 'The Weaver of Regret', a boss who uses illusions.",
+    "input": "",
+    "output": "The Weaver's voice echoed from a dozen shattered mirrors suspended in the dark. 'Do you miss them, Knight? I can give them back. A painted smile, a hollow laugh—better a warm lie than the cold truth.' Sky drew their sword, eyes fixed on the true reflection. 'A lie is just another chain. I came to break them all.'"
+  },
+  {
+    "instruction": "[ARDUINO] Write a C++ sketch to read the X and Y axes of an analog joystick and a push button on pin 2.",
+    "input": "X = A0, Y = A1, SW = 2",
+    "output": "const int xPin = A0;\nconst int yPin = A1;\nconst int swPin = 2;\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(swPin, INPUT_PULLUP);\n}\n\nvoid loop() {\n  int xVal = analogRead(xPin);\n  int yVal = analogRead(yPin);\n  int swVal = digitalRead(swPin);\n  Serial.print(\"X: \"); Serial.print(xVal);\n  Serial.print(\" Y: \"); Serial.print(yVal);\n  Serial.print(\" Button: \"); Serial.println(swVal == LOW ? \"PRESSED\" : \"OPEN\");\n  delay(100);\n}"
+  },
+  {
+    "instruction": "[ARDUINO] Explain how to use the map() function to convert an analog potentiometer reading (0-1023) into a standard servo angle (0-180).",
+    "input": "",
+    "output": "The map() function re-scales a number from one range to another. For a potentiometer reading (which goes from 0 to 1023 on a standard Arduino) and a servo motor (which rotates from 0 to 180 degrees), the code is: int angle = map(analogRead(potPin), 0, 1023, 0, 180); This proportionally scales the input so turning the dial directly turns the servo."
+  },
+  {
+    "instruction": "[PLATFORMIO] Write a `platformio.ini` file for an ESP32-S3 project. Enable the built-in USB CDC so `Serial.print` works over the native USB port.",
+    "input": "",
+    "output": "[env:esp32-s3-devkitc-1]\nplatform = espressif32\nboard = esp32-s3-devkitc-1\nframework = arduino\nbuild_flags = \n\t-D ARDUINO_USB_MODE=1\n\t-D ARDUINO_USB_CDC_ON_BOOT=1\nmonitor_speed = 115200"
+  },
+  {
+    "instruction": "[MICROPYTHON] Write a script to continuously read the internal temperature sensor of a Raspberry Pi Pico.",
+    "input": "",
+    "output": "import machine\nimport time\n\nsensor_temp = machine.ADC(4)\nconversion_factor = 3.3 / (65535)\n\nwhile True:\n    reading = sensor_temp.read_u16() * conversion_factor\n    # Formula from RP2040 datasheet\n    temperature = 27 - (reading - 0.706)/0.001721\n    print(\"Temp: {:.2f} C\".format(temperature))\n    time.sleep(1)"
+  },
+  {
+    "instruction": "[MICROPYTHON] Write a script to setup a hardware UART connection on an ESP32 to communicate with a GPS module.",
+    "input": "TX = 17, RX = 16, Baudrate = 9600",
+    "output": "from machine import UART\nimport time\n\n# UART 2 is typically used for external devices on ESP32\ngps_uart = UART(2, baudrate=9600, tx=17, rx=16)\n\nwhile True:\n    if gps_uart.any():\n        data = gps_uart.read()\n        print(data.decode('utf-8', 'ignore'), end='')\n    time.sleep(0.1)"
+  },
+  {
+    "instruction": "[SCAD] Create an OpenSCAD parametric module for a basic cylinder that automatically rounds its top and bottom edges using the `minkowski` sum with a sphere.",
+    "input": "Radius = 10, Height = 20, Rounding = 2",
+    "output": "$fn = 30;\n\nmodule rounded_cylinder(r, h, round_r) {\n    minkowski() {\n        cylinder(r = r - round_r, h = h - (round_r * 2), center = true);\n        sphere(r = round_r);\n    }\n}\n\nrounded_cylinder(r=10, h=20, round_r=2);"
+  },
+  {
+    "instruction": "[SCAD] Generate OpenSCAD code for a simple desk cable organizer clip: a thick U-shape that can slide onto a table edge.",
+    "input": "",
+    "output": "$fn=50;\n\ndifference() {\n    // Main outer block\n    cube([30, 40, 25], center=true);\n    \n    // Inner cutout to slide onto the desk (20mm thick desk)\n    translate([5, 0, 0])\n    cube([30, 42, 20], center=true);\n    \n    // Top hole to hold the cable\n    translate([-5, 0, 10])\n    cylinder(h=10, d=8, center=true);\n    // Slit to push cable into the hole\n    translate([-5, 0, 15])\n    cube([2, 42, 10], center=true);\n}"
+  },
+  {
+    "instruction": "[MATH] Write the formula to calculate the experience points (EXP) required for an RPG character to reach a specific level, using an exponential growth curve.",
+    "input": "Base EXP = 100, Level = 5, Growth Factor = 1.5",
+    "output": "The formula for exponential EXP scaling is: Required EXP = Base * (Level ^ Growth Factor).\nRequired EXP = 100 * (5 ^ 1.5)\nRequired EXP = 100 * 11.18\nRequired EXP = 1118.\nSky needs 1,118 EXP to reach level 5."
+  },
+  {
+    "instruction": "[MATH] Explain how to use the Cross Product to find the area of a 2D triangle formed by three points A, B, and C.",
+    "input": "",
+    "output": "First, create two vectors from the points: AB = (B.x - A.x, B.y - A.y) and AC = (C.x - A.x, C.y - A.y).\nThe 2D cross product of these vectors gives the area of the parallelogram they form: Cross = (AB.x * AC.y) - (AB.y * AC.x).\nThe area of the triangle is exactly half of this value: Area = abs(Cross) / 2."
+  },
+  {
+    "instruction": "[PHYSICS] Explain the Aerodynamic Drag equation and how it slows down a falling object.",
+    "input": "",
+    "output": "The drag equation is Fd = 0.5 * ρ * v^2 * Cd * A.\n- ρ (rho) is fluid density.\n- v is the object's velocity.\n- Cd is the drag coefficient (shape aerodynamic profile).\n- A is the cross-sectional area.\nDrag increases with the square of velocity (v^2). As an object falls faster, the drag force pushing up grows exponentially until it equals the force of gravity pulling down, at which point acceleration stops (Terminal Velocity)."
+  },
+  {
+    "instruction": "[PHYSICS] Calculate the Elastic Potential Energy stored in a bowstring pulled back 0.5 meters, with a spring constant of 400 N/m.",
+    "input": "k = 400 N/m, x = 0.5 m",
+    "output": "The formula for Elastic Potential Energy is PE = 0.5 * k * x^2.\nPE = 0.5 * 400 * (0.5)^2\nPE = 200 * 0.25\nPE = 50 Joules.\nThe drawn bowstring holds 50 Joules of potential energy, ready to be transferred to the arrow."
+  },
+  {
+    "instruction": "[CODE] Write a simple Godot 4 GDScript using `RandomNumberGenerator` to create a screen shake effect for a 2D Camera.",
+    "input": "",
+    "output": "extends Camera2D\n\nvar shake_intensity : float = 0.0\nvar rng = RandomNumberGenerator.new()\n\nfunc apply_shake(intensity: float):\n\tshake_intensity = intensity\n\nfunc _process(delta):\n\tif shake_intensity > 0:\n\t\toffset = Vector2(rng.randf_range(-1, 1), rng.randf_range(-1, 1)) * shake_intensity\n\t\tshake_intensity = lerpf(shake_intensity, 0, 5 * delta)\n\telse:\n\t\toffset = Vector2.ZERO"
+  },
+  {
+    "instruction": "[STORY] Describe a faction known as 'The Order of the Blank Page'.",
+    "input": "",
+    "output": "They were scholars who believed the Great Silence was not a curse, but a cure. To them, history was a disease of grudges and bloodshed. They wander the ruins in robes of unspun white silk, burning libraries and breaking monuments, seeking to purify the world by erasing the last remaining scars of the past."
+  },
+  {
+    "instruction": "[STORY] Write dialogue for 'The Merchant of Sighs', an NPC who trades goods for memories instead of gold.",
+    "input": "",
+    "output": "The merchant laid out the gleaming steel blade, his eyes hidden behind a blindfold of tarnished coins. 'Gold has no weight here, traveler. I want the memory of your first love. Describe the color of their eyes, and let me keep it. You will walk away with the sword, and a feeling of emptiness you won't understand.'"
+  },
+  {
+    "instruction": "[STORY] Describe a weather phenomenon in the game known as 'Ash Rain'.",
+    "input": "",
+    "output": "It does not fall; it drifts, defying gravity as it moves horizontally across the dead plains. The Ash Rain is warm, smelling faintly of burning paper and old incense. When it touches bare skin, it doesn't leave a mark, but rather steals a tiny, insignificant memory—the taste of an apple, or the name of a childhood pet."
+  },
+  {
+    "instruction": "[ARDUINO] Write a C++ sketch to read an analog flame sensor on pin A0 and trigger a piezo buzzer on pin 8 if the value drops below a threshold.",
+    "input": "Threshold = 200",
+    "output": "const int flamePin = A0;\nconst int buzzerPin = 8;\nconst int threshold = 200;\n\nvoid setup() {\n  pinMode(buzzerPin, OUTPUT);\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  int sensorValue = analogRead(flamePin);\n  Serial.println(sensorValue);\n  \n  // Flame sensors often read lower values when fire is closer/brighter\n  if (sensorValue < threshold) {\n    tone(buzzerPin, 1000); // Play 1kHz tone\n  } else {\n    noTone(buzzerPin);\n  }\n  delay(100);\n}"
+  },
+  {
+    "instruction": "[ARDUINO] Explain how to use EEPROM.put() and EEPROM.get() to save a custom `struct` containing multiple player stats (Health, Level, EXP).",
+    "input": "",
+    "output": "#include <EEPROM.h>\n\nstruct PlayerStats {\n  int health;\n  byte level;\n  long exp;\n};\n\nvoid setup() {\n  PlayerStats myPlayer = {100, 5, 2500};\n  int eeAddress = 0;\n  \n  // Save the entire struct to EEPROM\n  EEPROM.put(eeAddress, myPlayer);\n  \n  // Later, to retrieve it:\n  PlayerStats loadedPlayer;\n  EEPROM.get(eeAddress, loadedPlayer);\n}\nvoid loop() {}"
+  },
+  {
+    "instruction": "[PLATFORMIO] Write a `platformio.ini` file for an ESP8266 (Wemos D1 Mini) that specifically allocates 2MB for the sketch and 2MB for the SPIFFS filesystem.",
+    "input": "",
+    "output": "[env:d1_mini]\nplatform = espressif8266\nboard = d1_mini\nframework = arduino\nboard_build.ldscript = eagle.flash.4m2m.ld\nmonitor_speed = 115200"
+  },
+  {
+    "instruction": "[MICROPYTHON] Write a script for an ESP32 to connect to an MQTT broker and publish a 'Hello' message to the topic 'game/status'.",
+    "input": "Broker = 'broker.hivemq.com'",
+    "output": "import network\nimport time\nfrom umqtt.simple import MQTTClient\n\n# Assuming WLAN is already connected\nCLIENT_ID = 'esp32_game_client'\nBROKER = 'broker.hivemq.com'\nTOPIC = b'game/status'\n\ntry:\n    client = MQTTClient(CLIENT_ID, BROKER)\n    client.connect()\n    print('Connected to MQTT Broker')\n    client.publish(TOPIC, b'Hello from ESP32')\n    print('Message published')\n    client.disconnect()\nexcept Exception as e:\n    print('Failed to connect or publish:', e)"
+  },
+  {
+    "instruction": "[MICROPYTHON] Write a snippet to calculate a battery's voltage on a Raspberry Pi Pico. The battery is connected to ADC Pin 26 through a voltage divider (R1=10k, R2=10k).",
+    "input": "",
+    "output": "import machine\nimport time\n\nadc = machine.ADC(26)\nconversion_factor = 3.3 / 65535\n\nwhile True:\n    raw_value = adc.read_u16()\n    pin_voltage = raw_value * conversion_factor\n    \n    # Voltage divider math: Vout = Vin * (R2 / (R1 + R2))\n    # Since R1=10k and R2=10k, Vin = Vout * 2\n    battery_voltage = pin_voltage * 2\n    \n    print('Battery Voltage: {:.2f}V'.format(battery_voltage))\n    time.sleep(1)"
+  },
+  {
+    "instruction": "[SCAD] Generate OpenSCAD code for a basic 20-sided die (Icosahedron) using the polyhedron module.",
+    "input": "",
+    "output": "$fn = 50;\nphi = (1 + sqrt(5)) / 2;\na = 10;\nb = a * phi;\n\npolyhedron(\n    points=[[0,b,a], [0,b,-a], [0,-b,a], [0,-b,-a], [a,0,b], [-a,0,b], [a,0,-b], [-a,0,-b], [b,a,0], [-b,a,0], [b,-a,0], [-b,-a,0]],\n    faces=[[0,1,8], [0,4,5], [0,5,9], [0,8,4], [0,9,1], [1,6,8], [1,7,6], [1,9,7], [2,3,11], [2,4,10], [2,5,4], [2,10,3], [2,11,5], [3,6,7], [3,7,11], [3,10,6], [4,8,10], [5,11,9], [6,10,8], [7,9,11]]\n);"
+  },
+  {
+    "instruction": "[SCAD] Create a parametric OpenSCAD script for an L-shaped shelf bracket with a diagonal support arm.",
+    "input": "Wall length = 50, Shelf length = 60, Width = 15, Thickness = 5",
+    "output": "wall_l = 50;\nshelf_l = 60;\nwidth = 15;\nthick = 5;\n\nunion() {\n    // Wall mount side\n    cube([thick, wall_l, width]);\n    // Shelf support side\n    cube([shelf_l, thick, width]);\n    // Diagonal support\n    hull() {\n        translate([shelf_l - thick, 0, 0]) cube([thick, thick, width]);\n        translate([0, wall_l - thick, 0]) cube([thick, thick, width]);\n    }\n}"
+  },
+  {
+    "instruction": "[MATH] Explain the formula for Quadratic Bezier Curve interpolation, used for smooth, curved projectile arcs in games.",
+    "input": "Points: P0 (start), P1 (control), P2 (end). t (time) from 0 to 1.",
+    "output": "A Quadratic Bezier Curve uses three points to define a curve. The formula to find the position B at time 't' is:\nB(t) = (1 - t)^2 * P0 + 2 * (1 - t) * t * P1 + t^2 * P2\nAs 't' transitions from 0.0 to 1.0, the point seamlessly curves from P0, arcs toward P1, and lands exactly on P2."
+  },
+  {
+    "instruction": "[MATH] Calculate the intersection point of two 2D lines, one passing through (0,0) and (4,4), and the other through (0,4) and (4,0).",
+    "input": "",
+    "output": "First, find the equations of the lines (y = mx + b).\nLine 1 (0,0 to 4,4): Slope (m) = (4-0)/(4-0) = 1. Intercept (b) = 0. Equation: y = x.\nLine 2 (0,4 to 4,0): Slope (m) = (0-4)/(4-0) = -1. Intercept (b) = 4. Equation: y = -x + 4.\nTo find the intersection, set them equal: x = -x + 4.\n2x = 4 -> x = 2.\nSubstitute x back into y = x -> y = 2.\nThe lines intersect at (2, 2)."
+  },
+  {
+    "instruction": "[PHYSICS] Calculate the centripetal force required to keep a 5kg weight swinging in a 2-meter circle at a velocity of 6 m/s.",
+    "input": "m = 5 kg, r = 2 m, v = 6 m/s",
+    "output": "The formula for centripetal force is Fc = (m * v^2) / r.\nFc = (5 * 6^2) / 2\nFc = (5 * 36) / 2\nFc = 180 / 2\nFc = 90 Newtons.\nA force of 90 N directed toward the center of the circle is required."
+  },
+  {
+    "instruction": "[PHYSICS] Explain Archimedes' Principle and how to calculate the buoyant force on an object fully submerged in water.",
+    "input": "",
+    "output": "Archimedes' Principle states that the upward buoyant force exerted on a submerged object is equal to the weight of the fluid that the object displaces. \nThe formula is Fb = ρ * V * g.\n- ρ (rho) is the fluid's density (for water, ~1000 kg/m^3).\n- V is the volume of the displaced fluid (the volume of the submerged object).\n- g is gravity (9.8 m/s^2).\nIf Fb is greater than the object's actual weight, it floats; if less, it sinks."
+  },
+  {
+    "instruction": "[CODE] Write a Godot 4 GDScript for a Label node to create a 'typewriter' effect, revealing text one character at a time.",
+    "input": "",
+    "output": "extends Label\n\n@export var type_speed : float = 0.05\nvar full_text : String = 'A memory shattered...'\nvar current_char : int = 0\nvar timer : float = 0.0\n\nfunc _ready():\n\tself.text = ''\n\t\nfunc _process(delta):\n\tif current_char < full_text.length():\n\t\ttimer += delta\n\t\tif timer >= type_speed:\n\t\t\ttimer = 0.0\n\t\t\tself.text += full_text[current_char]\n\t\t\tcurrent_char += 1"
+  }
+]
